@@ -60,7 +60,7 @@ Os arquivos deste repositório, por semestre:
 | 3 | [Gestão ágil](semester3/DOC_DELBICOS_III_GA.pdf) · [IHC](semester3/DOC_DELBICOS_III_IHC.pdf) · [Avaliação heurística](semester3/DOC_DELBICOS_III_IHC2.pdf) · [Técnicas de programação](semester3/DOC_DELBICOS_III_TPII.pdf) |
 | 4 | [Projeto](semester4/DOC_DELBICOS_IV.pdf) · [UX](semester4/DOC_DELBICOS_IV_UX.pdf) · [Apresentação](semester4/APRESENTACAO_IV.pdf) |
 | 5 | [Apresentação](semester5/APRESENTACAO_V.pdf) |
-| 6 | [Plano de testes](semester6/DOC_DELBICOS_VI_QA2.pdf) · [UML e casos de teste do check-in](semester6/DOC_DELBICOS_VI_QA.pdf) · [Testes unitários do agendamento](semester6/DOC_DELBICOS_VI_QA3.pdf) · [Gestão de testes no Xray](semester6/DOC_DELBICOS_VI_QA4.pdf) · [Valores limites e classes de equivalência](semester6/DOC_DELBICOS_VI_QA5.pdf) · [Caixa preta da API](semester6/DOC_DELBICOS_VI_QA6.pdf) · [Computação em nuvem](semester6/DOC_DELBICOS_VI_CNII.pdf) · [Apresentação 1](semester6/APRESENTACAO_VI_1.pdf) · [Apresentação 2](semester6/APRESENTACAO_VI_2.pdf) |
+| 6 | [Técnica](semester6/DOC_DELBICOS_VI_TECNICA.pdf) · [Plano de testes](semester6/DOC_DELBICOS_VI_QA2.pdf) · [UML e casos de teste do check-in](semester6/DOC_DELBICOS_VI_QA.pdf) · [Testes unitários do agendamento](semester6/DOC_DELBICOS_VI_QA3.pdf) · [Gestão de testes no Xray](semester6/DOC_DELBICOS_VI_QA4.pdf) · [Valores limites e classes de equivalência](semester6/DOC_DELBICOS_VI_QA5.pdf) · [Caixa preta da API](semester6/DOC_DELBICOS_VI_QA6.pdf) · [Computação em nuvem](semester6/DOC_DELBICOS_VI_CNII.pdf) · [Apresentação 1](semester6/APRESENTACAO_VI_1.pdf) · [Apresentação 2](semester6/APRESENTACAO_VI_2.pdf) |
 
 Os requisitos também estão em [RF_RNF.pdf](RF_RNF.pdf).
 
