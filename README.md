@@ -54,7 +54,7 @@ O app não é fronteira de segurança: a API repete a validação e protege a re
 Os arquivos deste repositório, por semestre:
 
 | Semestre | Arquivos |
-| --- | --- |
+| :---: | --- |
 | 1 | [Entrega](semester1/DOC_DELBICOS_I.pdf) |
 | 2 | [Entrega](semester2/DOC_DELBICOS_II.pdf) · [Apresentação](semester2/APRESENTACAO_II.pdf) |
 | 3 | [Gestão ágil](semester3/DOC_DELBICOS_III_GA.pdf) · [IHC](semester3/DOC_DELBICOS_III_IHC.pdf) · [Avaliação heurística](semester3/DOC_DELBICOS_III_IHC2.pdf) · [Técnicas de programação](semester3/DOC_DELBICOS_III_TPII.pdf) |
