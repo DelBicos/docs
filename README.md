@@ -55,12 +55,12 @@ Os arquivos deste repositório, por semestre:
 
 | Semestre | Arquivos |
 | --- | --- |
-| 1 | [Entrega](semester1/DOC_ENTREGA.pdf) |
-| 2 | [Entrega](semester2/DOC_ENTREGA.pdf) · [Apresentação](semester2/APRESENTATION.pptx) |
-| 3 | [Gestão ágil](semester3/DOC_GESTAO_AGIL.docx) · [IHC](semester3/DOC_IHC.docx) · [Técnicas de programação](semester3/DOC_TECNICAS_PROGRAMACAO.docx) · [Avaliação heurística](semester3/DOC_AVAL_HEURISTICA.docx) |
-| 4 | [Projeto](semester4/DOC_PROJETO.docx) · [UX](semester4/DOC_UX.docx) · [Apresentação](semester4/APRESENTATION.pptx) |
-| 5 | [Apresentação](semester5/APRESENTATION.pptx) |
-| 6 | [Usuário](semester6/DOC_USUARIO.pdf) · [Técnica](semester6/DOC_TECNICA.pdf) · [Projeto](semester6/DOC_PROJETO.pdf) · [Desenvolvimento](semester6/DOC_DESENVOLVIMENTO.pdf) |
+| 1 | [Entrega](semester1/DOC_DELBICOS_I.pdf) |
+| 2 | [Entrega](semester2/DOC_DELBICOS_II.pdf) · [Apresentação](semester2/APRESENTACAO_II.pdf) |
+| 3 | [Gestão ágil](semester3/DOC_DELBICOS_III_GA.pdf) · [IHC](semester3/DOC_DELBICOS_III_IHC.pdf) · [Avaliação heurística](semester3/DOC_DELBICOS_III_IHC2.pdf) · [Técnicas de programação](semester3/DOC_DELBICOS_III_TPII.pdf) |
+| 4 | [Projeto](semester4/DOC_DELBICOS_IV.pdf) · [UX](semester4/DOC_DELBICOS_IV_UX.pdf) · [Apresentação](semester4/APRESENTACAO_IV.pdf) |
+| 5 | [Apresentação](semester5/APRESENTACAO_V.pdf) |
+| 6 | [Usuário](semester6/DOC_USUARIO.pdf) · [Técnica](semester6/DOC_TECNICA.pdf) · [Projeto](semester6/DOC_PROJETO.pdf) · [Desenvolvimento](semester6/DOC_DESENVOLVIMENTO.pdf) · [Plano de testes](semester6/DOC_DELBICOS_VI_QA2.pdf) · [UML e casos de teste do check-in](semester6/DOC_DELBICOS_VI_QA.pdf) · [Testes unitários do agendamento](semester6/DOC_DELBICOS_VI_QA3.pdf) · [Computação em nuvem](semester6/DOC_DELBICOS_VI_CNII.pdf) · [Apresentação 1](semester6/APRESENTACAO_VI_1.pdf) |
 
 Os requisitos também estão em [RF_RNF.pdf](RF_RNF.pdf).
 
