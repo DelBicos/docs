@@ -8,13 +8,10 @@
 
 <p align="center">
   <a href="#-about">About</a> |
-  <a href="#-arquitetura">Arquitetura</a> |
+  <a href="-arquitetura">Arquitetura</a> |
   <a href="#-documentação">Documentação</a> |
-  <a href="#-entregas-de-sprints">Sprints</a> |
-  <a href="#-prototype">Protótipo</a> |
-  <a href="#️-tecnologies">Tecnologias</a> |
+  <a href="-tecnologies">Tecnologias</a> |
   <a href="#-team">Time</a> |
-  <a href="#-requisitos-funcionais-rf">Requisitos</a> |
   <a href="https://github.com/fershibli/DelBicosV2">App</a> |
   <a href="https://github.com/DelBicos/backend">API</a>
 </p>
@@ -74,32 +71,6 @@ Delbicos-Docs
 
 <br>
 
-## 🏁 Entregas de Sprints
-
-| Sprint |    Período    | Entregas                                                                                                                                                                                                                                                                              |    Status    |
-| :----: | :-----------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------: |
-|   01   | 04/06 - 20/06 | Figma do protótipo de agendar e pagar serviço, Página de Feed, Header, Endpoint GET de profissionais com filtros opcionais `<br>` (termo pesquisado, localização, categoria, subcategoria, data_inicio, data_fim) e com ordenação (relevância, avaliação, distância, disponibilidade) | ✅ Concluído |
-|   02   | 10/06 - 17/06 | Página de Meus Agendamentos, Figma do protótipo de Página de Login, Página de Login por E-mail e Senha,`<br>` dois endpoints POST de login por senha, endpoint POST de cadastro, endpoint POST de cancelar agendamento                                                                | ✅ Concluído |
-|   03   | 17/06 - 24/06 | Interações do protótipo do Figma, endpoint POST de cadastro de parceiro,`<br>` endpoint POST de aceitar agendamento, endpoint POST de editar disponibilidade                                                                                                                          | ✅ Concluído |
-|   04   | 24/06 - 25/08 | Implementação de Envio de E-mails Automatizados                                                                                                                                                                                                                                       | ✅ Concluído |
-|   05   | 26/08 - 08/09 | Implementação de Sistema de Agendamento com Calendário                                                                                                                                                                                                                                | ✅ Concluído |
-|   06   | 09/09 - 15/09 | Implementação de Geolocalização e Mapas                                                                                                                                                                                                                                               | ✅ Concluído |
-|   07   | 16/09 - 22/09 | Implementação de Upload e Armazenamento de Arquivos                                                                                                                                                                                                                                   | ✅ Concluído |
-|   08   | 23/09 - 06/10 | Implementação de Sistema de Avaliações ou Comentários                                                                                                                                                                                                                                 | ✅ Concluído |
-|   09   | 07/10 - 13/10 | Implementação de Geração de Entrega de Relatórios em PDF                                                                                                                                                                                                                              | ✅ Concluído |
-|   10   | 14/10 - 20/10 | Implementação de Envio de Notificações em Tempo Real                                                                                                                                                                                                                                  | ✅ Concluído |
-|   11   | 21/10 - 03/11 | Implementação de Integração com API de Pagamentos                                                                                                                                                                                                                                     | ✅ Concluído |
-|   12   | 04/11 - 10/11 | Implementação de IExportação de Dados para Excel/CSV                                                                                                                                                                                                                                  | ✅ Concluído |
-|   13   | 11/11 - 17/11 | Implementação de Visualização com Gráficos                                                                                                                                                                                                                                            | ✅ Concluído 
-
-## 🎨 Prototype
-
-O protótipo no Figma cobre a entrada, a busca de profissionais, o cadastro, o login, o agendamento e o pagamento. O produto em execução é o aplicativo e a API da seção de arquitetura, não um site ainda por fazer.
-
-🔗 👉 [![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)](https://www.figma.com/proto/1xZfYHmDwbr9aaqoh5ddxN/DelBicosV2?node-id=1364-969&t=tZpzceJg13szkrPk-1)
-
-<br>
-
 ## 🛠️ Tecnologies
 
 App: Expo, React Native, TypeScript e Zustand. API: Node, Express, Sequelize, PostgreSQL e MongoDB. Em volta: Stripe, Socket.io, Azure Blob Storage, Docker e o serviço de NLP em Python.
@@ -115,37 +86,3 @@ App: Expo, React Native, TypeScript e Zustand. API: Node, Express, Sequelize, Po
 |  [Fernando Chibli](https://github.com/fershibli)   | _CTO e Desenvolvedor FullStack_        |
 | [Douglas Wenzel](https://github.com/douglaswenzel) | _Scrum Master e Desenvolvedor FullStack_ |
 |   [Isabel Maito](https://github.com/isabelmaito)   | _Designer e Desenvolvedora FullStack_  |
-
-<br>
-
-## 🚀 Requisitos Funcionais (RF)
-
-| ID | Funcionalidade | Descrição Detalhada |
-| :---: | :--- | :--- |
-| **RF01** |  **Alternância de Perfil** | Troca rápida entre a visão 'Cliente' e 'Parceiro' via Switch no Menu. |
-| **RF02** |  **Onboarding Parceiro** | Cadastro completo: especialidades, bio e envio de documentos profissionais. |
-| **RF03** |  **Gestão de Bicos** | CRUD completo (Criar, Listar, Editar e Deletar) dos serviços oferecidos. |
-| **RF04** |  **Filtro de Geolocalização** | Definição de raio de atuação (KM) para recebimento de pedidos próximos. |
-| **RF05** |  **Gestão de Status** | Fluxo: Aceitar → A Caminho → Iniciar → Concluir. |
-| **RF06** |  **Agenda Dinâmica** | Visualização de serviços confirmados em lista ou calendário.  |
-| **RF07** |  **Chat Contextual** | Canal de texto entre as partes após a confirmação do serviço. |
-| **RF08** |  **Check-out de Segurança** | Finalização via código OTP ou confirmação mútua. |
-| **RF09** |  **Portfólio (Mídia)** | Upload e exibição de fotos de serviços realizados no perfil. |
-| **RF10** |  **Relatórios de Ganhos** | Exportação de histórico e valores em formatos PDF ou Excel. |
-
----
-
-## ⚙️ Requisitos Não-Funcionais (RNF)
-
-| ID | Atributo | Premissa Técnica |
-| :---: | :--- | :--- |
-| **RNF01** |  **Responsividade** | Interface adaptável para telas de 5" até 11" (Tablets). |
-| **RNF02** |  **Persistência Local** | Rascunho e sessão no aparelho com Async Storage (Zustand persist). |
-| **RNF03** |  **Sincronização** | Upload automático via API assim que a conexão for restabelecida.  |
-| **RNF04** |  **Segurança JWT** | Controle de acesso (Roles) nos endpoints do Backend. |
-| **RNF05** |  **Performance Mídia** |Compressão automática de imagens antes do upload. |
-| **RNF06** |  **Validação Robusta** | Formulário no app com react-hook-form. A API valida de novo; o cliente não é fronteira de segurança. |
-| **RNF07** |  **Cloud Sync** | Latência de sincronização com a nuvem inferior a 2 segundos. |
-| **RNF08** |  **Acessibilidade** | A interface deve possuir suporte a intérprete virtual de Libras e manter um contraste no modo escuro. |
-
----
