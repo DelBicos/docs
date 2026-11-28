@@ -10,6 +10,7 @@
   <a href="#-about">About</a> |
   <a href="#️-arquitetura">Arquitetura</a> |
   <a href="#-documentação">Documentação</a> |
+  <a href="#-entregas-por-semestre">Entregas por semestre</a> |
   <a href="#️-tecnologies">Tecnologias</a> |
   <a href="#-team">Time</a> |
   <a href="https://github.com/DelBicos/frontend">App</a> |
@@ -79,6 +80,17 @@ Delbicos-Docs
 ```
 
 <br>
+
+## 🏁 Entregas por semestre
+
+| Semestre | Período | Entregas |
+| :---: | :---: | --- |
+| 1 | 02/2024 a 07/2024 | Site estático (HTML, CSS, Bootstrap e JavaScript). Levantamento de requisitos, casos de uso, modelo relacional, protótipo no Figma, logomarca, vídeo pitch e modelo de negócio (BMC). |
+| 2 | 08/2024 a 12/2024 | Site em Angular. Descrição dos casos de uso, modelo de dados, diagramas de classe, atividades e sequência, telas de cliente, profissional e administrador, estratégia de testes e scripts SQL. |
+| 3 | 02/2025 a 07/2025 | Migração para React, preparada para o React Native, com API Node. Login, cadastro e feed, painel do parceiro e preferências de acessibilidade. Gestão ágil (backlogs, user stories e sprints) e IHC (personas, card sorting, paleta e protótipo de alta fidelidade). |
+| 4 | 08/2025 a 12/2025 | Área do cliente, agendamento com calendário, pagamentos, avaliações e comentários, e-mails automáticos, upload de arquivos, geolocalização e mapas, notificações em tempo real e relatório em PDF. Mapa de jornada, mapa de calor, temas claro, escuro e de alto contraste, VLibras e pesquisa de satisfação. |
+| 5 | 02/2026 a 07/2026 | App em React Native (Expo) com área do cliente, área do parceiro e agendamento. Infraestrutura na AWS: banco relacional no RDS, avatares no S3, log de login em MongoDB, CloudWatch, pipelines no GitHub Actions e Docker Hub. |
+| 6 | 08/2026 a 12/2026 | Chatbot com PLN e comando de voz, busca semântica de serviços, chat entre cliente e profissional, rastreamento em tempo real, check-in e check-out com código e central de chamados. Migração da AWS para o Azure, testes automatizados com cobertura mínima de 80% no CI e gestão de testes no Xray. |
 
 ## 🛠️ Tecnologies
 
