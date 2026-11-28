@@ -67,9 +67,14 @@ Os requisitos também estão em [RF_RNF.pdf](RF_RNF.pdf).
 
 ```
 Delbicos-Docs
-├── semester1 … semester6   # entregas das disciplinas
-├── assets                  # logo e imagens de sprint
-├── RF_RNF.pdf
+├── semester1               # Projeto Interdisciplinar I
+├── semester2               # Projeto Interdisciplinar II
+├── semester3               # Projeto Interdisciplinar III
+├── semester4               # Projeto Interdisciplinar IV
+├── semester5               # Projeto Interdisciplinar V
+├── semester6               # Projeto Interdisciplinar VI (versão final)
+├── assets                  # Logo e imagens do README
+├── RF_RNF.pdf              # Requisitos funcionais e não funcionais
 └── README.md
 ```
 
