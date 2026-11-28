@@ -45,12 +45,6 @@ Dois repositórios de código e este, de documentação.
 | NLP | pasta `nlp-service` da API | Serviço Python (FastAPI) com classificação de intenção (TF-IDF + SVM) e busca semântica. Não é um modelo generativo. |
 | Tempo real | API + app | Socket.io no mesmo servidor HTTP da API: chat entre cliente e profissional, status do agendamento e rastreamento de localização. |
 
-Em volta: pagamentos no Stripe, arquivos no Azure Blob Storage, transcrição de voz no Azure Speech e cron de agendamento na própria API.
-
-**Hospedagem no Azure.** A API (e o `nlp-service`) roda em Azure App Service. O site é gerado com `expo export` e publicado como site estático em uma Storage Account do Azure, em [azure.delbicos.com.br](https://azure.delbicos.com.br). O chat usa o Cosmos DB com API para MongoDB, o PostgreSQL fica no Azure Database for PostgreSQL e os segredos ficam no Key Vault. O deploy é feito pelo GitHub Actions.
-
-O app não é fronteira de segurança: a API repete a validação e protege a regra de negócio. O detalhe das camadas está em `docs/architecture.md` de cada repositório de código.
-
 ## 📄 Documentação
 
 Os arquivos deste repositório, por semestre:
