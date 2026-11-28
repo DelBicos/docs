@@ -8,17 +8,17 @@
 
 <p align="center">
   <a href="#-about">About</a> |
-  <a href="-arquitetura">Arquitetura</a> |
+  <a href="#️-arquitetura">Arquitetura</a> |
   <a href="#-documentação">Documentação</a> |
-  <a href="-tecnologies">Tecnologias</a> |
+  <a href="#️-tecnologies">Tecnologias</a> |
   <a href="#-team">Time</a> |
-  <a href="https://github.com/fershibli/DelBicosV2">App</a> |
+  <a href="https://github.com/DelBicos/frontend">App</a> |
   <a href="https://github.com/DelBicos/backend">API</a>
 </p>
 
 # 💻 About
 
-DelBicos (Delivery de Bicos) conecta clientes e trabalhadores informais da mesma vizinhança. O produto em execução é um aplicativo Expo (React Native) para Android, iOS e web, com uma API em Node.
+DelBicos (Delivery de Bicos) conecta clientes e trabalhadores informais da mesma vizinhança. O produto em execução é um aplicativo Expo (React Native) para Android, iOS e web, com uma API em Node. A versão web está em [azure.delbicos.com.br](https://azure.delbicos.com.br).
 
 Profissionais informais, de diversas vertentes, têm muita dificuldade para adquirir clientes na sua região de atuação, muitas vezes tendo que se deslocar por longas distâncias para chegar aos seus clientes, quando não o inverso. Enquanto que na outra ponta, clientes que se mudaram há pouco tempo para a região encontram muita dificuldade e insegurança ao procurar por profissionais confiáveis para realizar tarefas em suas residências.
 
@@ -39,10 +39,14 @@ Dois repositórios de código e este, de documentação.
 
 | Parte | Repositório | O que é |
 | --- | --- | --- |
-| App | [DelBicosV2](https://github.com/fershibli/DelBicosV2) | Expo 54, React Native e TypeScript. Telas em `public` e `private` (cliente, profissional, admin e chat). Só as stores Zustand chamam a API. |
-| API | [DelBicos/backend](https://github.com/DelBicos/backend) | Express e TypeScript. Rotas entregam o pedido ao controller. Regra de negócio e integração externa ficam em `services`. Postgres (Sequelize) guarda o negócio. MongoDB guarda chat e log de login. |
-| NLP | pasta `nlp-service` da API | Classificador em Python (TF-IDF + SVM) e busca semântica. Não é um modelo generativo. |
-| Tempo real | API + app | Socket.io no mesmo servidor HTTP da API. Pagamentos no Stripe. Arquivos no Azure Blob Storage. |
+| App | [DelBicos/frontend](https://github.com/DelBicos/frontend) | Expo 54, React Native 0.81, React 19 e TypeScript, para Android, iOS e web. Telas em `public` e `private` (cliente, profissional, admin, chat, chatbot e chamados). Só as stores Zustand chamam a API. |
+| API | [DelBicos/backend](https://github.com/DelBicos/backend) | Express e TypeScript. Rotas entregam o pedido ao controller. Regra de negócio e integração externa ficam em `services`. PostgreSQL (Sequelize) guarda o negócio. MongoDB (Mongoose) guarda o chat e o log de login. Documentação OpenAPI em `/docs`. |
+| NLP | pasta `nlp-service` da API | Serviço Python (FastAPI) com classificação de intenção (TF-IDF + SVM) e busca semântica. Não é um modelo generativo. |
+| Tempo real | API + app | Socket.io no mesmo servidor HTTP da API: chat entre cliente e profissional, status do agendamento e rastreamento de localização. |
+
+Em volta: pagamentos no Stripe, arquivos no Azure Blob Storage, transcrição de voz no Azure Speech e cron de agendamento na própria API.
+
+**Hospedagem no Azure.** A API (e o `nlp-service`) roda em Azure App Service. O site é gerado com `expo export` e publicado como site estático em uma Storage Account do Azure, em [azure.delbicos.com.br](https://azure.delbicos.com.br). O chat usa o Cosmos DB com API para MongoDB, o PostgreSQL fica no Azure Database for PostgreSQL e os segredos ficam no Key Vault. O deploy é feito pelo GitHub Actions.
 
 O app não é fronteira de segurança: a API repete a validação e protege a regra de negócio. O detalhe das camadas está em `docs/architecture.md` de cada repositório de código.
 
