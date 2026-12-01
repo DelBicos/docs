@@ -7,6 +7,8 @@ section: sobre
 order: 900
 keywords: [inteligência artificial, IA, LLM, Claude, transparência, como foi feito]
 eleventyExcludeFromCollections: true
+# Página sobre como a documentação foi feita: nunca entra no índice do chatbot.
+chatbot: false
 ---
 
 # Uso de inteligência artificial nesta documentação
