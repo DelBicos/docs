@@ -219,6 +219,15 @@ kbd {
   color: var(--cor-texto);
 }
 
+/* Citações, como os pedidos da página de uso de IA */
+.body blockquote {
+  margin: 12px 0;
+  padding: 8px 14px;
+  border-left: 4px solid var(--cor-destaque);
+  background: var(--cor-titulo-fundo);
+}
+.body blockquote p { margin: 0; }
+
 /* Celular: o menu lateral vai para baixo do conteúdo */
 @media (max-width: 760px) {
   body { font-size: 16px; }
