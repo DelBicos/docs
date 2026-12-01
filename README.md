@@ -76,6 +76,16 @@ O caminho de uma mudança é sempre o mesmo: PR para a `stag`, conferência em `
 
 Para o app e a API, um endereço novo de site também precisa entrar na lista de origens permitidas (CORS) da API.
 
+**Infraestrutura como código.** Os recursos do Azure estão descritos em arquivos Bicep, cada um na pasta `infra/` do repositório dono do recurso. O Bicep é a linguagem do Azure para declarar recursos: o arquivo diz como cada um deve ficar, e o Azure cria ou ajusta o que estiver diferente. Os arquivos foram escritos a partir da configuração real do resource group `rg-delbicos`.
+
+| Repositório | Arquivo | O que descreve |
+| --- | --- | --- |
+| [backend](https://github.com/DelBicos/backend/tree/stag/infra) | `infra/main.bicep` | Plano e App Services da API (produção e homologação), PostgreSQL, Cosmos DB e Speech |
+| [frontend](https://github.com/DelBicos/frontend/tree/stag/infra) | `infra/main.bicep` | Storages do site de produção e de homologação |
+| docs (este) | [`infra/main.bicep`](infra/main.bicep) | Storage do `docs.delbicos.com.br` |
+
+Antes de aplicar, `az deployment group what-if -g rg-delbicos -f infra/main.bicep` mostra o que mudaria, sem mexer em nada. Ficam fora do Bicep os segredos, o "site estático" das storages (ligado pelo `enable-static-website.sh` de cada repositório), os arquivos publicados pelos workflows e o DNS, que fica na Cloudflare.
+
 <br>
 
 ## 📘 Site de documentação
@@ -132,7 +142,7 @@ Delbicos-Docs
 ├── semester1 … semester6   # entregas das disciplinas
 ├── assets                  # logo e imagens de sprint
 ├── site                    # site docs.delbicos.com.br (Eleventy)
-├── infra                   # diagrama dos ambientes
+├── infra                   # diagrama dos ambientes e Bicep da storage da documentação
 ├── RF_RNF.pdf
 └── README.md
 ```
