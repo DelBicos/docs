@@ -11,12 +11,18 @@ docs as its knowledge base for "how do I..." questions. The docs are the
 source; the chatbot never holds its own copy of help text.
 
 ## Contract
-- The build will publish a machine-readable index at `/chatbot/index.json`:
-  one entry per page with `url`, `title`, `description`, `audience`,
-  `section`, `keywords`, `updated` and the plain text of the page (no HTML,
-  no navigation). This file does not exist yet; when it is added, it is an
-  Eleventy template in `src/` that reads the page collection, never a
-  hand-written list.
+- The build publishes a machine-readable index at `/chatbot/index.json`
+  (`site/src/chatbot-index.11ty.js`): `{ version, site, pages }`, one entry
+  per guide page with `url` (absolute), `title`, `description`, `audience`,
+  `section`, `keywords`, `updated` and `text`, the plain text of the page (no
+  HTML, no navigation). It reads the `conteudo` collection, never a
+  hand-written list. The home and the 404 page are not in it.
+- The backend (`src/services/bot/docsKnowledge.service.ts` and
+  `docsSearch.rules.ts` in DelBicos/backend) downloads this index from
+  `DOCS_INDEX_URL`, keeps it in memory for 10 minutes and keeps the last copy
+  when the site is down. It answers usage questions from visitors and, when
+  the assistant cannot act on the request, from signed-in people. It skips
+  the guide index pages (`/cliente/`, `/profissional/`, `/conta/`).
 - Front matter fields are the contract. Renaming or removing one breaks the
   chatbot: change it only together with the chatbot code, in coordinated PRs.
 - The chatbot answers with a short summary and the link to the page. Pages
