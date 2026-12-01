@@ -1,0 +1,36 @@
+{
+  "cliente": {
+    "titulo": "Guia do cliente",
+    "resumo": "Para quem contrata: encontrar, agendar, pagar, acompanhar e avaliar serviços.",
+    "secoes": {
+      "inicio": "Começando",
+      "agendamentos": "Agendar e pagar",
+      "acompanhamento": "Durante o atendimento",
+      "mudancas": "Reagendar, cancelar e resolver problemas",
+      "depois": "Depois do atendimento",
+      "perfil": "Seus dados e ajuda"
+    }
+  },
+  "profissional": {
+    "titulo": "Guia do profissional",
+    "resumo": "Para quem oferece serviços: cadastrar serviços, responder pedidos, atender e receber.",
+    "secoes": {
+      "inicio": "Começando",
+      "servicos": "Seus serviços",
+      "pedidos": "Pedidos e agenda",
+      "atendimento": "No dia do atendimento",
+      "mudancas": "Reagendar, cancelar e resolver problemas",
+      "resultados": "Ganhos e avaliações"
+    }
+  },
+  "conta": {
+    "titulo": "Sua conta",
+    "resumo": "Para todos: criar conta, entrar, segurança, virar profissional e trocar de área.",
+    "secoes": {
+      "acesso": "Criar conta e entrar",
+      "seguranca": "Dados e segurança",
+      "areas": "Cliente e profissional",
+      "ajuda": "Ajuda"
+    }
+  }
+}
