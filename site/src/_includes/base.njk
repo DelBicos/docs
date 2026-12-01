@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and title != site.title %}{{ title }} | {% endif %}{{ site.title }}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  {# Barra de navegação no estilo das docs clássicas (Sphinx): trilha à esquerda, links fixos à direita. #}
+  <nav class="related" aria-label="Navegação">
+    <ul>
+      <li><a href="/">{{ site.title }}</a></li>
+      {% if title and page.url != "/" %}<li aria-current="page">{{ title }}</li>{% endif %}
+      <li class="right"><a href="{{ site.app }}">Abrir o DelBicos</a></li>
+    </ul>
+  </nav>
+
+  <div class="document">
+    <main id="conteudo" class="body">
+      {{ content | safe }}
+    </main>
+
+    <aside class="sphinxsidebar" aria-label="Menu lateral">
+      <p class="logo">
+        <a href="/"><img src="/assets/delbicos-logo.png" alt="DelBicos" width="96"></a>
+      </p>
+      <h3>Navegação</h3>
+      <ul>
+        <li><a href="/">Início</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    © DelBicos · Atualizado em {{ page.date | dataBR }}
+  </footer>
+</body>
+</html>

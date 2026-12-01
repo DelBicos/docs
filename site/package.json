@@ -1,0 +1,16 @@
+{
+  "name": "delbicos-docs-site",
+  "private": true,
+  "description": "Site de documentação navegável do DelBicos (docs.delbicos.com.br).",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}
