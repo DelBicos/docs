@@ -48,6 +48,8 @@ O app não é fronteira de segurança: a API repete a validação e protege a re
 
 ## 📄 Documentação
 
+Este repositório também abriga o site de documentação navegável do DelBicos, publicado em [docs.delbicos.com.br](https://docs.delbicos.com.br) a partir do Azure. O código do site fica na pasta `site/`.
+
 Os arquivos deste repositório, por semestre:
 
 | Semestre | Arquivos |
