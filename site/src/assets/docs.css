@@ -1,0 +1,148 @@
+/*
+ * Tema do docs.delbicos.com.br.
+ * Inspirado no tema clássico do Sphinx (docs do Python 2.7 e do Beautiful Soup 4):
+ * barra de navegação no topo, menu lateral fixo, texto corrido em coluna larga,
+ * títulos com fundo claro e blocos de aviso. Cores da marca DelBicos.
+ * Todas as cores ficam nas variáveis abaixo; nenhuma cor solta no resto do arquivo.
+ */
+
+:root {
+  --cor-marca: #003366;        /* azul DelBicos: barras */
+  --cor-titulo: #003366;       /* títulos e menu lateral */
+  --cor-destaque: #fc8200;     /* laranja DelBicos: links visitados, detalhes */
+  --cor-texto: #222222;
+  --cor-texto-suave: #555555;
+  --cor-fundo: #ffffff;
+  --cor-fundo-pagina: #f2f2f2;
+  --cor-lateral: #e9eef4;
+  --cor-titulo-fundo: #f2f5f9;
+  --cor-borda: #ccd6e0;
+  --cor-codigo-fundo: #eef3e8;
+  --cor-nota-fundo: #eef4fb;
+  --cor-aviso-fundo: #fff4e6;
+  --cor-link: #1f5f99;
+  --largura-lateral: 230px;
+  --fonte-texto: Georgia, "Times New Roman", serif;
+  --fonte-interface: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fonte-codigo: ui-monospace, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-titulo: #8fbfec;
+    --cor-texto: #e6e6e6;
+    --cor-texto-suave: #b3b3b3;
+    --cor-fundo: #161b22;
+    --cor-fundo-pagina: #0d1117;
+    --cor-lateral: #1c2430;
+    --cor-titulo-fundo: #1f2a37;
+    --cor-borda: #2f3b4a;
+    --cor-codigo-fundo: #1d2a1d;
+    --cor-nota-fundo: #18273a;
+    --cor-aviso-fundo: #33240f;
+    --cor-link: #7fb3e6;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cor-fundo-pagina);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a { color: var(--cor-link); }
+a:visited { color: var(--cor-link); }
+a:hover { color: var(--cor-destaque); }
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 8px; top: 8px; background: var(--cor-fundo); padding: 4px 8px; }
+
+/* Barra de navegação (related) */
+.related {
+  background: var(--cor-marca);
+  font-family: var(--fonte-interface);
+  font-size: 14px;
+}
+.related ul { margin: 0; padding: 6px 12px; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+.related li, .related a { color: #ffffff; }
+.related li + li::before { content: "»"; margin-right: 4px; }
+.related .right { margin-left: auto; }
+.related .right::before { content: none; }
+
+/* Documento: conteúdo à direita do menu lateral, como no Sphinx clássico */
+.document { display: flex; flex-direction: row-reverse; max-width: 1100px; margin: 0 auto; }
+
+.body {
+  flex: 1;
+  min-width: 0;
+  background: var(--cor-fundo);
+  padding: 20px 32px 40px;
+  border-left: 1px solid var(--cor-borda);
+}
+
+.body h1, .body h2, .body h3 {
+  font-family: var(--fonte-interface);
+  color: var(--cor-titulo);
+  background: var(--cor-titulo-fundo);
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 4px 10px;
+  margin: 24px -10px 12px;
+}
+.body h1 { font-size: 28px; margin-top: 0; }
+.body h2 { font-size: 22px; }
+.body h3 { font-size: 18px; }
+
+code, pre { font-family: var(--fonte-codigo); font-size: 0.9em; }
+pre {
+  background: var(--cor-codigo-fundo);
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-marca);
+  padding: 10px 14px;
+  overflow-x: auto;
+}
+
+/* Blocos de aviso: <div class="admonition nota"> e <div class="admonition aviso"> */
+.admonition {
+  margin: 16px 0;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-nota-fundo);
+}
+.admonition.aviso { background: var(--cor-aviso-fundo); border-left: 4px solid var(--cor-destaque); }
+.admonition > .admonition-title { font-family: var(--fonte-interface); font-weight: bold; margin: 0 0 4px; }
+
+/* Menu lateral */
+.sphinxsidebar {
+  width: var(--largura-lateral);
+  flex-shrink: 0;
+  padding: 16px 12px;
+  font-family: var(--fonte-interface);
+  font-size: 14px;
+  background: var(--cor-lateral);
+}
+.sphinxsidebar h3 { color: var(--cor-titulo); font-size: 15px; margin: 16px 0 6px; }
+.sphinxsidebar ul { margin: 0; padding-left: 16px; }
+.sphinxsidebar .logo { margin: 0 0 8px; text-align: center; }
+.sphinxsidebar .logo img { max-width: 100%; height: auto; }
+
+.footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px;
+  text-align: center;
+  font-family: var(--fonte-interface);
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+/* Celular: o menu lateral vai para baixo do conteúdo */
+@media (max-width: 760px) {
+  .document { flex-direction: column; }
+  .sphinxsidebar { width: auto; }
+  .body { border-left: 0; padding: 16px; }
+}
