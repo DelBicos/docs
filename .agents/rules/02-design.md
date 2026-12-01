@@ -48,5 +48,9 @@ Beautiful Soup 4 docs (Sphinx "classic" theme), in DelBicos colors:
 ## Performance budget
 - No JavaScript, except a search script loaded only on demand, if search is
   added.
-- A page with its CSS under 50 KB before images. No web fonts: system fonts
-  only.
+- A page with its CSS under 50 KB before images and fonts.
+- Fonts: the project font, Afacad, self-hosted in `src/assets/fonts/`
+  (SIL Open Font License), Latin subset, Regular and Bold only, loaded with
+  `font-display: swap`. It is used for headings, menus and bars; the reading
+  text stays in a system serif, as in the classic docs. No other web fonts
+  and no font CDN.
