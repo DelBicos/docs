@@ -32,6 +32,7 @@ site/
     cliente/             # client guide: one folder, one page per task
     profissional/        # professional guide: one folder, one page per task
     conta/               # shared: account, becoming a professional, switching areas
+    uso-de-ia.md         # how an LLM was used to build the docs; out of the chatbot index
     _includes/           # Nunjucks layouts and partials
     _data/               # global data (site.json: name, URLs)
     assets/              # CSS, images, favicon

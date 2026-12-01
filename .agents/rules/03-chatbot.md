@@ -17,6 +17,11 @@ source; the chatbot never holds its own copy of help text.
   `section`, `keywords`, `updated` and `text`, the plain text of the page (no
   HTML, no navigation). It reads the `conteudo` collection, never a
   hand-written list. The home and the 404 page are not in it.
+- Pages about the documentation itself never enter the index. They set
+  `chatbot: false` in the front matter, and the index template drops every
+  page with that flag, whatever collection it is in. The page
+  `/uso-de-ia/` (how an LLM was used to build the docs) is one of them: the
+  chatbot must not quote it or answer from it.
 - The backend (`src/services/bot/docsKnowledge.service.ts` and
   `docsSearch.rules.ts` in DelBicos/backend) downloads this index from
   `DOCS_INDEX_URL`, keeps it in memory for 10 minutes and keeps the last copy
