@@ -1,0 +1,9 @@
+{# Lista das páginas de um guia, por seção. Uso: {% set guiaId = "cliente" %}{% include "partials/indice-guia.njk" %} #}
+{% for grupo in collections[guiaId] | porSecao(guias[guiaId].secoes) %}
+<h2>{{ grupo.titulo }}</h2>
+<ul class="indice">
+  {% for item in grupo.paginas %}
+  <li><a href="{{ item.url }}">{{ item.data.title }}</a><span class="resumo">{{ item.data.description }}</span></li>
+  {% endfor %}
+</ul>
+{% endfor %}

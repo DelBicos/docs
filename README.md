@@ -8,12 +8,16 @@
 
 <p align="center">
   <a href="#-about">About</a> |
-  <a href="-arquitetura">Arquitetura</a> |
-  <a href="#-documentação">Documentação</a> |
-  <a href="-tecnologies">Tecnologias</a> |
+  <a href="#️-arquitetura">Arquitetura</a> |
+  <a href="#-ambientes-e-infraestrutura">Ambientes</a> |
+  <a href="#-site-de-documentação">Site de documentação</a> |
+  <a href="#-novidades-de-28-a-3011">Novidades</a> |
+  <a href="#-documentação">Entregas</a> |
+  <a href="#️-tecnologies">Tecnologias</a> |
   <a href="#-team">Time</a> |
-  <a href="https://github.com/fershibli/DelBicosV2">App</a> |
-  <a href="https://github.com/DelBicos/backend">API</a>
+  <a href="https://github.com/DelBicos/frontend">App</a> |
+  <a href="https://github.com/DelBicos/backend">API</a> |
+  <a href="https://docs.delbicos.com.br">Guia de uso</a>
 </p>
 
 # 💻 About
@@ -39,16 +43,76 @@ Dois repositórios de código e este, de documentação.
 
 | Parte | Repositório | O que é |
 | --- | --- | --- |
-| App | [DelBicosV2](https://github.com/fershibli/DelBicosV2) | Expo 54, React Native e TypeScript. Telas em `public` e `private` (cliente, profissional, admin e chat). Só as stores Zustand chamam a API. |
+| App | [DelBicos/frontend](https://github.com/DelBicos/frontend) | Expo 54, React Native e TypeScript. Telas em `public` e `private` (cliente, profissional, admin e chat). Só as stores Zustand chamam a API. |
 | API | [DelBicos/backend](https://github.com/DelBicos/backend) | Express e TypeScript. Rotas entregam o pedido ao controller. Regra de negócio e integração externa ficam em `services`. Postgres (Sequelize) guarda o negócio. MongoDB guarda chat e log de login. |
 | NLP | pasta `nlp-service` da API | Classificador em Python (TF-IDF + SVM) e busca semântica. Não é um modelo generativo. |
 | Tempo real | API + app | Socket.io no mesmo servidor HTTP da API. Pagamentos no Stripe. Arquivos no Azure Blob Storage. |
 
 O app não é fronteira de segurança: a API repete a validação e protege a regra de negócio. O detalhe das camadas está em `docs/architecture.md` de cada repositório de código.
 
+## 🌐 Ambientes e infraestrutura
+
+![A Cloudflare recebe os endereços de delbicos.com.br. O site principal passa por um Worker que serve a produção do Azure e cai para a Vercel com a Render se o Azure falhar. A homologação (branch stag) e a documentação ficam no Azure. Um novo ambiente entra como mais um destino do Worker ou um novo subdomínio.](infra/ambientes.svg)
+
+**O papel da Cloudflare.** Todo o DNS de `delbicos.com.br` fica na Cloudflare, e ela atende cada visitante antes do Azure ou da Vercel. Ela entrega o HTTPS, bloqueia robôs conhecidos e guarda em cache os arquivos estáticos (JavaScript, CSS, imagens e fontes) por uma hora. As páginas nunca ficam em cache, para um deploy aparecer na hora.
+
+**Failover do site principal.** Quem abre `delbicos.com.br` fala com um Worker da Cloudflare, um programa pequeno que roda na rede dela. O Worker tenta o primeiro destino da fila (o site do Azure). Se ele não responder em 8 segundos ou devolver erro de servidor, o Worker serve a cópia da Vercel. A barra do navegador continua mostrando `delbicos.com.br`. Cada destino chama a própria API: o Azure chama o App Service, e a Vercel chama a Render.
+
+**Ambientes.**
+
+| Ambiente | Publicado a partir de | Endereço | Para quê |
+| --- | --- | --- | --- |
+| Produção | `main` do frontend e do backend | `delbicos.com.br` (e `azure.` e `vercel.` para acessar cada destino direto) | O que os usuários usam |
+| Homologação | `stag` do frontend e do backend | `stag.delbicos.com.br` | Conferir uma mudança antes de ir para a produção. Tem API e banco Postgres próprios |
+| Documentação | `main` deste repositório | `docs.delbicos.com.br` | O guia de uso, que também alimenta o chatbot |
+
+O caminho de uma mudança é sempre o mesmo: PR para a `stag`, conferência em `stag.delbicos.com.br` e, depois, uma PR de release da `stag` para a `main`, que publica a produção. Os deploys rodam no GitHub Actions, um por vez em cada branch. A Vercel e a Render acompanham a `main` pela integração delas com o GitHub.
+
+**Como expandir.** Um ambiente novo não muda o desenho:
+
+- **Mais um destino para o site principal** (outra conta do Azure, outra região ou outro provedor): basta publicar o site lá e colocá-lo na fila de destinos do Worker. A ordem da fila define a prioridade.
+- **Um ambiente separado** (por exemplo, uma demonstração ou um teste de carga): um subdomínio novo na Cloudflare, apontando para o novo destino, e um par de segredos com o sufixo do ambiente nos workflows, como já acontece com o `_STAG`.
+- **Uma API com failover:** o próximo passo planejado é colocar a API atrás da Cloudflare (`api.delbicos.com.br`), com cache das rotas públicas e limite de requisições por IP.
+
+Para o app e a API, um endereço novo de site também precisa entrar na lista de origens permitidas (CORS) da API.
+
+<br>
+
+## 📘 Site de documentação
+
+[docs.delbicos.com.br](https://docs.delbicos.com.br) ensina a usar o DelBicos, uma tarefa por página, no estilo das documentações clássicas (Python 2.7, Beautiful Soup 4) com as cores e a fonte do DelBicos. O código fica em `site/` e as regras do projeto em `AGENTS.md` e `.agents/rules/`.
+
+- **Guia do cliente** (`site/src/cliente/`): encontrar, agendar, pagar, acompanhar, reagendar, cancelar, avaliar e pedir suporte.
+- **Guia do profissional** (`site/src/profissional/`): painel, serviços, horários, área de atendimento, pedidos, deslocamento, check-in e check-out, ganhos e avaliações.
+- **Sua conta** (`site/src/conta/`): criar conta, entrar, segurança, verificação, virar profissional, trocar de área e usar o assistente.
+- **Índice para o chatbot:** o build publica `/chatbot/index.json` com o título, a descrição, o público, as palavras-chave e o texto de cada página. A API do DelBicos lê esse índice e responde dúvidas de uso com o link da página certa.
+
+Para rodar e conferir localmente:
+
+```bash
+cd site
+npm ci
+npm start        # servidor local com recarga
+npm run build    # gera site/_site, sem erros nem avisos
+```
+
+Uma PR para a `main` que mexe em `site/` só gera o site, como verificação. O merge na `main` publica no Azure.
+
+<br>
+
+## 🆕 Novidades de 28 a 30/11
+
+- **Site de documentação no ar:** estrutura, regras e deploy no Azure do `docs.delbicos.com.br`.
+- **Guias completos:** 37 páginas para clientes, profissionais e a conta, escritas a partir das telas do app.
+- **Visual clássico:** barra azul com trilha e anterior/próxima, menu lateral por seção e a fonte Afacad nos títulos.
+- **Base do chatbot:** o índice `/chatbot/index.json`, lido pela API para responder dúvidas de uso.
+- **Ambientes:** o diagrama da Cloudflare, da produção, da homologação e de como expandir, nesta página.
+
+<br>
+
 ## 📄 Documentação
 
-Este repositório também abriga o site de documentação navegável do DelBicos, publicado em [docs.delbicos.com.br](https://docs.delbicos.com.br) a partir do Azure. O código do site fica na pasta `site/`.
+Este repositório também abriga o [site de documentação](#-site-de-documentação) do DelBicos, publicado em [docs.delbicos.com.br](https://docs.delbicos.com.br).
 
 Os arquivos deste repositório, por semestre:
 
@@ -67,6 +131,8 @@ Os requisitos também estão em [RF_RNF.pdf](RF_RNF.pdf).
 Delbicos-Docs
 ├── semester1 … semester6   # entregas das disciplinas
 ├── assets                  # logo e imagens de sprint
+├── site                    # site docs.delbicos.com.br (Eleventy)
+├── infra                   # diagrama dos ambientes
 ├── RF_RNF.pdf
 └── README.md
 ```
