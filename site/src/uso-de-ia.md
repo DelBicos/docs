@@ -57,4 +57,4 @@ Os pedidos abaixo resumem, em ordem, o que foi pedido ao modelo. Eles foram rees
 
 ### 7. Esta página
 
-> Crie uma página que declare o uso de inteligência artificial na criação desta documentação: qual modelo foi usado, como a equipe revisou o trabalho e quais pedidos foram feitos, reescritos de forma clara para leitura dos professores, sem informações sensíveis.
+> Crie uma página que declare o uso de inteligência artificial na criação desta documentação: qual modelo foi usado, como a equipe revisou o trabalho e quais pedidos foram feitos, reescritos de forma clara para leitura dos professores.
