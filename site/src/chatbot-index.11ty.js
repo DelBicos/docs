@@ -8,7 +8,11 @@ export const data = {
 };
 
 export function render({ collections, site }) {
-  const paginas = collections.conteudo.map((pagina) => ({
+  // `chatbot: false` no front matter tira a página do índice mesmo que ela
+  // entre numa coleção de conteúdo no futuro (ex.: /uso-de-ia/).
+  const paginas = collections.conteudo
+    .filter((pagina) => pagina.data.chatbot !== false)
+    .map((pagina) => ({
     url: new URL(pagina.url, site.url).href,
     title: pagina.data.title,
     description: pagina.data.description,

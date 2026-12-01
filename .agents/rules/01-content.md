@@ -62,3 +62,6 @@ updated: 2026-12-01                        # date the steps were last checked in
 - `description` and `keywords` are read by the chatbot: write them the way a
   person would ask, not the way the code names things.
 - Update `updated` whenever the steps are rechecked against the app.
+- Optional `chatbot: false` keeps a page out of the chatbot index. Use it only
+  for pages about the documentation itself (such as `/uso-de-ia/`), never for
+  a usage guide (see `03-chatbot.md`).
