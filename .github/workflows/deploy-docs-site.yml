@@ -1,0 +1,64 @@
+name: Site de documentação (docs.delbicos.com.br)
+
+# Gera o site de site/ com o Eleventy.
+#   - pull request para a main: só gera, como verificação;
+#   - push na main: gera e publica no site estático da storage stdelbicosdocs (Azure).
+# Segredo: AZURE_DOCS_STORAGE_CONNECTION_STRING (connection string da storage).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-docs-site.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-docs-site.yml"
+  workflow_dispatch:
+
+# Um deploy por vez; o seguinte espera o anterior terminar.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar o site
+        run: npm run build
+
+      - name: Publicar no Azure (container $web)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_DOCS_STORAGE_CONNECTION_STRING }}
+        run: |
+          if [ -z "$AZURE_STORAGE_CONNECTION_STRING" ]; then
+            echo "::error::Segredo AZURE_DOCS_STORAGE_CONNECTION_STRING ausente."
+            exit 1
+          fi
+          az storage blob upload-batch --destination '$web' --source _site --overwrite --only-show-errors
+          # Páginas sem cache, para cada deploy aparecer na hora.
+          for page in index.html 404.html; do
+            az storage blob update --container-name '$web' --name "$page" \
+              --content-cache-control "no-cache" --content-type "text/html; charset=utf-8" --only-show-errors
+          done
